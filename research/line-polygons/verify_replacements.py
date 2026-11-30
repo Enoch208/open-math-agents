@@ -47,6 +47,76 @@ MODULES = {
     "MatchingMaximum": (
         "EvenOrderGeometry.MatchedConfiguration.maximum", "EvenOrderGeometry.maximum_from_sorted_rows",
     ),
+    "GeneralPosition": tuple("EvenOrderGeometry.GeneralPosition." + name for name in (
+        "sortedRows", "sorted_enumeration", "pos_injective",
+        "row_bijective",
+    )),
+    "CrossingRanks": tuple("EvenOrderGeometry." + name for name in (
+        "beforeCount_odd_of_covered", "SortedRows.odd_of_covered", "GeneralPosition.rank_rows",
+        "GeneralPosition.safe_of_matching_ranks", "GeneralPosition.along_of_selected", "GeneralPosition.maximum_of_ranks",
+    )),
+    "NormalizedLines": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "exactLines", "configuration", "crossing_replacement",
+        "shear_order",
+    )),
+    "AffineReplacement": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "Valid.noTriple", "Valid.shear", "near_pair",
+        "far_pair", "eventually_valid",
+    )),
+    "RankReplacement": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "rank_remote", "remote_parity", "transverse_remote",
+        "cluster_rank", "transverse_cluster",
+    )),
+    "PivotContinuations": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "rank_scale_parity", "continuation_sign", "thin_direction",
+        "preserves_opposite",
+    )),
+    "LiftingSides": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "rank_on_copy", "copied_side", "bank_ranks",
+        "connector", "bundle_by_ranks", "actual_bundle_connected",
+    )),
+    "RepeatablePlacement": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "base_general_position", "three_general_position", "five_general_position",
+        "three_increasing", "five_increasing", "recentered_valid",
+        "choose_replacement",
+    )),
+    "ExteriorAttachments": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "old_port_attaches", "unchanged_edge", "actual_remote_count",
+    )),
+    "VerticalPassage": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "gap_separates_sides", "vertical_rank", "vertical_passage",
+    )),
+    "OrientedCrossings": tuple("EvenOrderGeometry.LineMatching." + name for name in (
+        "toCorner_surjective", "geometric_rank", "maximum",
+    )),
+    "MatchingSums": tuple("EvenOrderGeometry.LineMatching." + name for name in (
+        "left_rank", "right_rank", "remaining",
+    )),
+    "ReplacementRows": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "oldCoord_eq", "newCoord_eq", "old_pivot_ranks",
+        "remote_rank_parity", "central_rank",
+    )),
+    "OmissionSafety": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "old_separation", "replacement_safe",
+    )),
+    "RationalModels": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "rationalRank_real", "model_rank", "model_connected",
+        "model_safe",
+    )),
+    "CentralModels": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "three_model", "five_model", "three_coefficients",
+        "five_coefficients",
+    )),
+    "CentralPassage": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "central_path", "five_pivot_offset", "preserves_pivot_gap",
+    )),
+    "TransverseRows": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "away_remote", "old_transverse", "full_transverse",
+        "full_bank", "full_copy",
+    )),
+    "LiftedReachability": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "join_on_other", "full_bundle_connected",
+    )),
 }
 
 
