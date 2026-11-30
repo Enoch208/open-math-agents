@@ -1,7 +1,7 @@
 """Build and audit the verified components of the polygon construction.
 
 Run from the pinned formal-conjectures Lake project, or pass its directory
-as the first argument. The all-orders induction is in the written proof.
+as the first argument. The audit includes the complete even-order induction.
 """
 import argparse
 import os
@@ -116,6 +116,53 @@ MODULES = {
     )),
     "LiftedReachability": tuple("EvenOrderGeometry.Normalized." + name for name in (
         "join_on_other", "full_bundle_connected",
+    )),
+    "PairedPorts": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "paired_port", "vertical_ports",
+    )),
+    "AssemblePaths": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "every_crossing_covered", "assemble_cycle",
+    )),
+    "VerticalAttachments": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "vertical_remote", "vertical_intact", "splice_vertical",
+    )),
+    "TransverseAttachments": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "far_edges", "port_edges",
+    )),
+    "ModelEnds": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "retained_count", "Center.evenLocal", "threeCenter",
+        "fiveCenter",
+    )),
+    "FrameConnectivity": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "Frame.omission_test", "Frame.connected_copies", "Frame.center_covered",
+        "Frame.transverse_paths", "Frame.vertical_path", "Frame.paired_path",
+        "Frame.connected",
+    )),
+    "ExactStep": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "normalized_max", "Frame.exact", "Frame.enlarged_exact",
+    )),
+    "FourLineFrame": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "base_walk", "fourFrame", "maximum_at_six",
+        "maximum_at_eight",
+    )),
+    "RelabelRanks": tuple("EvenOrderGeometry.LineMatching." + name for name in (
+        "relabelRank", "relabelSafe", "relabelMove",
+        "relabelConnected",
+    )),
+    "RecenterFrame": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "next_mates", "next_valid", "next_order",
+        "next_rank",
+    )),
+    "MarkedRanks": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "marked_remote", "marked_local", "old_local_unpaired",
+        "recover_old_side", "next_marked_rank", "next_transverse_rank",
+    )),
+    "InvariantStep": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "local_continuations", "remote_continuations", "all_continuations",
+        "next_cut_parities", "Frame.next_frame",
+    )),
+    "EveryEven": tuple("EvenOrderGeometry.Normalized." + name for name in (
+        "every_even",
     )),
 }
 
