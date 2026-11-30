@@ -1,0 +1,20 @@
+{
+  "id": "even-order-simple-polygon-line-maximum",
+  "title": "The maximum number of sides of a simple polygon on an even number of lines",
+  "statement": "Let $n$ be an even integer with $n\\ge4$. In the real affine plane consider simple closed polygons with nonzero sides, distinct corners, and a genuine change of supporting line at each corner. Nonadjacent closed sides are disjoint. Each side lies on one of at most $n$ distinct straight lines. Is the largest possible number of sides $n(n-2)/2$ for every such $n$?",
+  "why_open": "Johnathan Will asked for the maximum as a function of the number of lines. The October 2026 paper on the odd-order parity obstruction explicitly lists the maximum for every even order as a separate open question in its final section. Its obstruction to the original all-order equality occurs at odd orders. Prior exact examples, including those through 32, do not prove the even-order assertion. A new candidate induction emerged on November 30 while preparing this submission. Its eligibility and proof are for independent review.",
+  "references": [
+    "https://mathoverflow.net/questions/513798/what-is-the-maximum-k-for-a-k-gon-inducible-with-an-n-line-arrangement",
+    "https://github.com/alexbers/neuro-articles/blob/main/papers/round1/Simple-polygons-whose-sides-lie-on-n-lines-a-parity-obstruction-and-constructions-October-8-2026/build/sections/limitations.tex",
+    "https://github.com/Enoch208/open-math-agents/tree/c7f481739f3330690b68c2a03981fc7f67eaba0e/research/line-polygons"
+  ],
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "authors": [
+    "Johnathan Will"
+  ],
+  "year": 2026,
+  "proposer": "Enoch208"
+}
