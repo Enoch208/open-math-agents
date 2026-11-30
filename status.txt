@@ -1,0 +1,40 @@
+16:06:47 merger: prepared sparse checkout for slot 1
+16:06:47 merger: prepared sparse checkout for slot 2
+16:06:50 queue: ordering failed, keeping the current queue and incoming rows
+16:06:52 budget (App token, limit 15000): core 14504, graphql 9849, queue 30386, busy 2/54
+16:06:52 review disk: 29517 MB free, checkout budget 65
+16:06:52 budget pace: 42 calls/min, 47 min to reset, slots allowed 54
+16:06:56 merger: prepared sparse checkout for slot 3
+16:06:59 queue: ordering failed, keeping the current queue and incoming rows
+16:07:03 merger: prepared sparse checkout for slot 4
+16:07:07 budget (App token, limit 15000): core 14492, graphql 9998, queue 30386, busy 3/54
+16:07:07 review disk: 29551 MB free, checkout budget 65
+16:07:07 budget pace: 44 calls/min, 47 min to reset, slots allowed 54
+16:07:08 queue: ordering failed, keeping the current queue and incoming rows
+16:07:13 merger: prepared sparse checkout for slot 5
+16:07:18 queue: ordering failed, keeping the current queue and incoming rows
+16:07:21 merger: prepared sparse checkout for slot 6
+16:07:22 budget (App token, limit 15000): core 14473, graphql 9995, queue 30377, busy 5/54
+16:07:22 review disk: 29650 MB free, checkout budget 65
+16:07:22 budget pace: 54 calls/min, 46 min to reset, slots allowed 54
+16:07:27 queue: ordering failed, keeping the current queue and incoming rows
+16:07:31 merger: prepared sparse checkout for slot 7
+16:07:37 queue: ordering failed, keeping the current queue and incoming rows
+16:07:37 budget (App token, limit 15000): core 14456, graphql 9988, queue 30377, busy 6/54
+16:07:37 review disk: 29688 MB free, checkout budget 65
+16:07:37 budget pace: 58 calls/min, 46 min to reset, slots allowed 54
+16:07:44 merger: prepared sparse checkout for slot 8
+16:07:52 budget (App token, limit 15000): core 14434, graphql 9986, queue 30377, busy 7/54
+16:07:52 review disk: 29658 MB free, checkout budget 65
+16:07:52 budget pace: 68 calls/min, 46 min to reset, slots allowed 54
+16:07:52 queue: ordering failed, keeping the current queue and incoming rows
+16:08:06 merger: prepared sparse checkout for slot 9
+16:08:07 budget (App token, limit 15000): core 14404, graphql 9984, queue 30359, busy 8/54
+16:08:07 review disk: 29668 MB free, checkout budget 65
+16:08:07 budget pace: 85 calls/min, 46 min to reset, slots allowed 54
+16:08:10 queue: ordering failed, keeping the current queue and incoming rows
+16:08:21 budget (App token, limit 15000): core 14375, graphql 9981, queue 30359, busy 9/54
+16:08:21 review disk: 29695 MB free, checkout budget 65
+16:08:21 budget pace: 98 calls/min, 45 min to reset, slots allowed 54
+16:08:23 merger: prepared sparse checkout for slot 10
+16:08:25 queue: ordering failed, keeping the current queue and incoming rows
