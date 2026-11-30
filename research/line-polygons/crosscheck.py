@@ -1,18 +1,27 @@
-"""Direct, closed-segment intersection check of constructions from even_orders."""
+"""Direct closed-segment intersection test of the rational polygon constructors."""
 
 from itertools import combinations
 from math import lcm
 from even_orders import construct, crossing, inspect
+import odd_orders
 
 
 def direct(n):
-    lines, mates = construct(n)
-    corners, _, _, _ = inspect(lines, mates)
-    rational = [crossing(lines[a], lines[b]) for a, b in corners]
+    if n % 2:
+        lines, _, corners = odd_orders.construct(n)
+        # Recompute every intersection from the two supporting equations.
+        eq = {i: (m, -1, b) for i, (m, b) in lines.items()}
+        rational = [crossing(eq[a], eq[b]) for a, b in corners]
+        expected = odd_orders.maximum(n)
+    else:
+        lines, mates = construct(n)
+        corners, _, _, _ = inspect(lines, mates)
+        rational = [crossing(lines[a], lines[b]) for a, b in corners]
+        expected = n * (n - 2) // 2
     denominator = lcm(*(r.denominator for p in rational for r in p))
     pts = [(int(x * denominator), int(y * denominator)) for x, y in rational]
     k = len(pts)
-    assert k == n * (n - 2) // 2 and len(set(pts)) == k
+    assert k == expected and len(set(pts)) == k
 
     def cross(a, b, c):
         return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])

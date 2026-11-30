@@ -1,4 +1,8 @@
-# Six exact maxima for polygons supported on straight lines
+# Extremal simple polygons on straight lines
+
+For every even $n\ge4$, the maximum is $n(n-2)/2$. A second construction, adding eight lines at a time, attains the odd-order bounds as well. This gives the maximum for every $n\ge3$. [Full written proof](AllOrders.md) · [Even-order construction](EvenOrders.md) · [Public research record](https://lefttosolve.com/p/mo-513798)
+
+## The six earlier Lean-certified cases
 
 A simple polygon whose sides lie on 22 straight lines can have **220 sides**. This is the maximum. The same construction method settles five further even orders.
 
@@ -60,3 +64,5 @@ The verifier recomputes every intersection as a rational pair, checks the suppor
 The Lean file defines the competing polygons in the real plane, including vertical support lines. Each of the six theorems states that the displayed number is the **greatest possible** number of sides. Its lower bound gives an explicit real polygon, and its upper bound covers all competing polygons. The integer coordinates used in the certificates represent a common rescaling of each rational drawing. Separating projections prove disjointness for all real points of each pair of sides.
 
 Use Lean 4.33.1 and the Mathlib environment pinned by formal-conjectures commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. From that Lake project, run `lake env lean -j1 /path/to/LinePolygons.lean`. On November 30, 2026 the pinned kernel accepted all six maximum theorems. The axiom audit listed only `propext`, `Classical.choice`, and `Quot.sound` for each. The theorem names range from `LinePolygon.N22.maximum` to `LinePolygon.N32.maximum` at even indices. [Lean proof](LinePolygons.lean) · [Pinned environment](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53)
+
+The later local constructions are checked in [ReplacementChecks.lean](ReplacementChecks.lean) and [NineLineChecks.lean](NineLineChecks.lean). [ArrangementGeometry.lean](ArrangementGeometry.lean) proves the general upper bound for even orders and a local criterion for a cycle to be geometrically simple in the definitions of the [prospective competition statement](EvenOrderStatement.lean). The statement file has the single proof placeholder required for a proposed statement. The combinatorial and geometric lemmas do not use that declaration.
