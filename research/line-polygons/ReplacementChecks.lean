@@ -325,4 +325,38 @@ theorem warp_preserves_opposite {e i : ℝ} (he : e ≠ 0) (hi : i ≠ 0) (b₀ 
   have pos := mul_self_pos.mpr (neg_ne_zero.mpr (div_ne_zero (pow_ne_zero 2 he) hi))
   exact mul_neg_of_pos_of_neg pos h
 
+/-- Paired endpoint neighborhoods of one old side. A transverse edge joins
+successive copies at exactly the exit bank of the lower-indexed one. -/
+def bundleForward {r : ℕ} (p q : Fin r × Bool) : Prop :=
+  p.1.val+1=q.1.val ∧ p.2=bank p.1.val true ∧ p.2=q.2
+
+def bundleAdj {r : ℕ} (p q : Fin r × Bool) : Prop :=
+  (p.1=q.1 ∧ p.2≠q.2) ∨ bundleForward p q ∨ bundleForward q p
+
+theorem bundle_connected (r : ℕ) (x y : Fin r × Bool) :
+    Relation.ReflTransGen bundleAdj x y := by
+  have positive : 0 < 2*r := by have h := x.1.isLt; omega
+  have start (k : ℕ) (hk : k < 2*r) :
+      Relation.ReflTransGen bundleAdj (walkAt r ⟨0,positive⟩) (walkAt r ⟨k,hk⟩) := by
+    induction k with
+    | zero => exact .refl
+    | succ k ih =>
+      apply (ih (by omega)).tail
+      rcases walkAt_step k hk with h | h
+      · exact Or.inl h
+      · exact Or.inr (Or.inl h)
+  have symm {u v : Fin r × Bool} (edge : bundleAdj u v) : bundleAdj v u := by
+    rcases edge with ⟨h,ne⟩ | h | h
+    · exact Or.inl ⟨h.symm,ne.symm⟩
+    · exact Or.inr (Or.inr h)
+    · exact Or.inr (Or.inl h)
+  have rev {u v : Fin r × Bool} (p : Relation.ReflTransGen bundleAdj u v) :
+      Relation.ReflTransGen bundleAdj v u := by
+    induction p with
+    | refl => exact .refl
+    | tail _ e ih => exact ih.head (symm e)
+  obtain ⟨i,rfl⟩ := (walkAt_bijective r).surjective x
+  obtain ⟨j,rfl⟩ := (walkAt_bijective r).surjective y
+  exact (rev (start i.val i.isLt)).trans (start j.val j.isLt)
+
 end LineReplacement
