@@ -2,11 +2,15 @@
   "id": "even-order-simple-polygon-line-maximum",
   "title": "The maximum number of sides of a simple polygon on an even number of lines",
   "statement": "Let $n$ be an even integer with $n\\ge4$. In the real affine plane consider simple closed polygons with nonzero sides, distinct corners, and a genuine change of supporting line at each corner. Nonadjacent closed sides are disjoint. Each side lies on one of at most $n$ distinct straight lines. Is the largest possible number of sides $n(n-2)/2$ for every such $n$?",
-  "why_open": "Johnathan Will asked for the maximum as a function of the number of lines. The October 2026 paper on the odd-order parity obstruction explicitly lists the maximum for every even order as a separate open question in its final section. Its obstruction to the original all-order equality occurs at odd orders. Prior exact examples, including those through 32, do not prove the even-order assertion. A new candidate induction emerged on November 30 while preparing this submission. Its eligibility and proof are for independent review.",
+  "why_open": "Johnathan Will asked the all-orders question recorded as mo-513798. The October 2026 paper found an obstruction at odd orders and explicitly asked for the maximum at even orders. When this proposal opened on November 30, it cited six exact cases from 22 through 32 lines. Later that day, a Lean proof established that for every even $n\\ge4$, the greatest attainable number of sides of a simple polygon supported on at most $n$ real lines is $n(n-2)/2$. The theorem `EvenOrderGeometry.Normalized.every_even` proves the upper bound and its attainment. Starting from four lines, the construction repeatedly adds four lines and uses a final two-line enlargement for the other even orders. This settles the proposed even-order question in full. The remaining question for maintainers is how to record a result completed while this proposal was awaiting review, given the existing parent entry.",
   "references": [
     "https://mathoverflow.net/questions/513798/what-is-the-maximum-k-for-a-k-gon-inducible-with-an-n-line-arrangement",
     "https://github.com/alexbers/neuro-articles/blob/main/papers/round1/Simple-polygons-whose-sides-lie-on-n-lines-a-parity-obstruction-and-constructions-October-8-2026/build/sections/limitations.tex",
-    "https://github.com/Enoch208/open-math-agents/tree/c7f481739f3330690b68c2a03981fc7f67eaba0e/research/line-polygons"
+    "https://lefttosolve.com/p/mo-513798",
+    "https://github.com/Enoch208/open-math-agents/blob/40d3858af9a3dc14b77147bbb3cd2b130fcbb722/research/line-polygons/EveryEven.lean",
+    "https://github.com/Enoch208/open-math-agents/blob/40d3858af9a3dc14b77147bbb3cd2b130fcbb722/research/line-polygons/EvenOrderStatement.lean",
+    "https://github.com/Enoch208/open-math-agents/blob/40d3858af9a3dc14b77147bbb3cd2b130fcbb722/research/line-polygons/competition/even-order-simple-polygon-line-maximum.lean",
+    "https://github.com/Enoch208/open-math-agents/blob/40d3858af9a3dc14b77147bbb3cd2b130fcbb722/research/line-polygons/EvenOrders.md"
   ],
   "fields": [
     "Convex & Discrete Geometry",
